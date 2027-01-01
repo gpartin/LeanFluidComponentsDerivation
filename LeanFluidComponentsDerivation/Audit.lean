@@ -6,7 +6,7 @@ Authors: Greg D. Partin
 
 module
 
-import LeanFluidComponentsDerivation.InternalBasisSymmetry
+import LeanFluidComponentsDerivation.TemporalErrorTransfer
 
 #check FluidComponents.fourth_moment_isotropic
 #check FluidComponents.third_moment_zero
@@ -42,6 +42,21 @@ import LeanFluidComponentsDerivation.InternalBasisSymmetry
 #check FluidComponents.swapped_vector_history_live
 #check FluidComponents.legacy_polarized_history_live
 #check FluidComponents.legacy_polarized_stress_finite_window
+#check FluidComponents.scalar_area_error
+#check FluidComponents.scalar_area_bond_error
+#check FluidComponents.scalar_area_bond_error_of_uniform
+#check FluidComponents.norm_sq_difference_le
+#check FluidComponents.scalar_area_bond_energy_error
+#check FluidComponents.scalar_chi_bond_error
+#check FluidComponents.scalar_chi_bond_energy_error
+#check FluidComponents.kinematic_edge_velocity_split
+#check FluidComponents.kinematic_edge_error_split
+#check FluidComponents.increment_telescope
+#check FluidComponents.increment_bound_from_acceleration
+#check FluidComponents.velocity_error_from_acceleration
+#check FluidComponents.scalar_error_second_difference
+#check FluidComponents.scalar_error_acceleration_bound
+#check FluidComponents.scalar_velocity_error_of_force_bounds
 
 #print axioms FluidComponents.fourth_moment_isotropic
 #print axioms FluidComponents.region_continuity
@@ -66,3 +81,18 @@ import LeanFluidComponentsDerivation.InternalBasisSymmetry
 #print axioms FluidComponents.swapped_vector_history_live
 #print axioms FluidComponents.legacy_polarized_history_live
 #print axioms FluidComponents.legacy_polarized_stress_finite_window
+#print axioms FluidComponents.scalar_area_error
+#print axioms FluidComponents.scalar_area_bond_error
+#print axioms FluidComponents.scalar_area_bond_error_of_uniform
+#print axioms FluidComponents.norm_sq_difference_le
+#print axioms FluidComponents.scalar_area_bond_energy_error
+#print axioms FluidComponents.scalar_chi_bond_error
+#print axioms FluidComponents.scalar_chi_bond_energy_error
+#print axioms FluidComponents.kinematic_edge_velocity_split
+#print axioms FluidComponents.kinematic_edge_error_split
+#print axioms FluidComponents.increment_telescope
+#print axioms FluidComponents.increment_bound_from_acceleration
+#print axioms FluidComponents.velocity_error_from_acceleration
+#print axioms FluidComponents.scalar_error_second_difference
+#print axioms FluidComponents.scalar_error_acceleration_bound
+#print axioms FluidComponents.scalar_velocity_error_of_force_bounds

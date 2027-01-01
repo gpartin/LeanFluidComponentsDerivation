@@ -62,6 +62,10 @@ live history and spatial stress, then supplies an exact finite-window stress
 theorem for any history satisfying those two scalar recurrences. Applying the
 registered moving Choquard theorem and proving its continuum stress limit
 remain open.
+Quantitative transfer lemmas now bound live area and chi-spring bond errors
+and derive the temporal-increment estimate needed for kinematic stress.
+The moving-profile theorem's internal incoming-energy bounds still need a
+compiled connection to the complete native tensor.
 Stage 3 remains open.
 
 See [STAGES.md](STAGES.md) for the proof order, reuse map, acceptance

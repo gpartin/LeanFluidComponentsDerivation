@@ -74,7 +74,15 @@ Newtonian stress.
   live history and spatial stress. It does not prove that the registered
   moving Choquard witness satisfies the adapter's hypotheses. That legacy
   source is not importable by this module project at its currently available
-  local pin; the accepted pin and a compiled consumer application remain open.
+  local pin; the accepted revision has now been fetched, but a compiled
+  consumer application remains open.
+- Quantitative area and chi-spring bond error bounds now compile, as do the
+  exact kinematic-stress error split and force-defect-to-velocity estimate.
+  The kinematic term divides a temporal increment by the timestep. The
+  accepted Madelung proof obtains incoming temporal bounds internally but
+  does not export them in its conclusion. Position and bond tracking alone
+  cannot certify the complete tensor uniformly under timestep refinement.
+  No cross-repository application or continuum stress limit is claimed.
 
 ## Next precise proof target
 

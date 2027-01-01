@@ -290,13 +290,26 @@ satisfying the two scalar recurrences. This closes the basis/readout
 equivalence without changing the action. The registered moving Choquard proof
 still requires a compiled application to this interface.
 
-**Still required for Stage 3:** bring the registered Madelung moving profile
-to a verified compatible owner pin or construct an equivalent moving-density
-native history; instantiate the finite-window bridge with its live force,
-carry its joint Psi-chi residual and neighbor bounds
-into the Stage 2 tensor, then prove a continuum stress decomposition and
-Euler-like balance on that same family. The local Madelung checkout differs
-from the registered commit and was deliberately not imported. Test both
+`AreaErrorTransfer.lean` bounds the live-versus-reference exterior-area bond
+and its squared energy, plus the direct chi-spring bond and its squared energy,
+from explicit errors in both native scalar fields. It also expands the full
+kinematic edge-stress error, exposing temporal increment errors divided by
+the timestep. `TemporalErrorTransfer.lean` proves a telescoping bound from
+the exact centered force difference and reference defect to that temporal
+increment, starting from matched initial layers. These are quantitative
+transfer lemmas, not yet a moving-profile application or continuum limit.
+The accepted Madelung moving-profile proof constructs incoming temporal
+bounds inside its proof but exports only field and bond tracking in its
+conclusion; that estimate needs an accessible theorem interface.
+
+**Still required for Stage 3:** compile a consumer application of the
+registered Madelung moving profile (its exact revision is fetched and the
+relevant proof files match the inspected local sources); export or derive
+the aligned temporal-increment bounds; combine the action-derived potential,
+kinematic and chi-spring stress errors into one uniform tensor estimate;
+then prove its continuum decomposition and Euler-like balance on the same
+moving-density family. The provider remains a legacy Lean module and has
+not been silently imported into this module project. Test both
 Bogoliubov density branches before selecting a single pressure. Stage 3
 remains open.
 
