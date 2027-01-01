@@ -13,7 +13,9 @@ form a later shear response would need. They do **not** give a shear viscosity
 coefficient, a physical fluid mass density, or a spatial momentum-flux law.
 `MomentumFlux.lean` also proves the exact first live-step change of every
 full-vector exterior-area bond current. Its area increment contains the Ψ
-change, χ change and their quadratic cross term.
+change, χ change and their quadratic cross term. A site-local directional
+phase-current moment then inherits the exact bondwise force-driven change.
+This is a current readout, not yet mechanical momentum or a spatial stress.
 
 See [STAGES.md](STAGES.md) for the proof order, reuse map, acceptance
 conditions, and open gates. [RED_TEAM.md](RED_TEAM.md) records the current

@@ -139,7 +139,8 @@ including the trace-plus-symmetric-shear contraction, compile in
 and kernel axiom reports. The signed charge has not been identified with
 nonnegative fluid mass density. Stage 2 has a verified first transport step:
 `MomentumFlux.lean` expands the exact live full-vector exterior-area change
-and the next-step directed current, with both Ψ and χ changes and their
-quadratic cross term. A full mechanical momentum density, regional spatial
-stress and long-wave lattice-residual bound remain open. Stages 3–5: open.
+and the next-step directed current and site-local directional current moment,
+with both Ψ and χ changes and their quadratic cross term. A full mechanical
+momentum density, regional spatial stress and long-wave lattice-residual bound
+remain open. Stages 3–5: open.
 No Navier–Stokes claim.

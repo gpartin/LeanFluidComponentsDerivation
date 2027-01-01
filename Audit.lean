@@ -7,3 +7,4 @@ import LeanFluidComponentsDerivation
 #print axioms FluidComponents.whole_lattice_charge
 #print axioms FluidComponents.native_step_flux_increment
 #print axioms FluidComponents.area_shift_both_fields
+#print axioms FluidComponents.directional_phase_current_force_step

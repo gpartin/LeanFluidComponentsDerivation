@@ -95,5 +95,52 @@ theorem native_step_flux_increment {S E : Type} [Fintype S] [Fintype E]
               (areaShift s (LeanGauge.advance h bond p s) (bond e).target k)) :=
   native_flux_increment s (LeanGauge.advance h bond p s) (bond e)
 
+/-- Site-local spatial moment of the complete native phase flux. The offset
+is an explicit geometry readout; this is not yet mechanical momentum. -/
+def directionalPhaseCurrent {S E : Type} [Fintype S] [Fintype E]
+    (bond : E → Bond S) (offset : E → Fin 3 → ℝ)
+    (s : State S) (site : S) (axis : Fin 3) : ℝ :=
+  ∑ e : E,
+    LeanGauge.Matter.point site (bond e).source * offset e axis *
+      LeanGauge.Matter.flux s (bond e)
+
+/-- The local phase-current moment changes by the sum of the actual live
+full-vector directed-bond current changes. -/
+theorem directional_phase_current_step {S E : Type} [Fintype S] [Fintype E]
+    (h : ℝ) (p s : State S) (bond : E → Bond S)
+    (offset : E → Fin 3 → ℝ) (site : S) (axis : Fin 3) :
+    directionalPhaseCurrent bond offset (LeanGauge.advance h bond p s) site axis -
+      directionalPhaseCurrent bond offset s site axis =
+    ∑ e : E,
+      LeanGauge.Matter.point site (bond e).source * offset e axis *
+        (LeanGauge.Matter.flux (LeanGauge.advance h bond p s) (bond e) -
+         LeanGauge.Matter.flux s (bond e)) := by
+  simp [directionalPhaseCurrent, Finset.sum_sub_distrib, mul_sub]
+
+/-- The complete force-derived increment at a site, with the χ and Ψ area
+changes left explicit so that a later stress theorem can bound each one. -/
+theorem directional_phase_current_force_step {S E : Type} [Fintype S] [Fintype E]
+    (h : ℝ) (p s : State S) (bond : E → Bond S)
+    (offset : E → Fin 3 → ℝ) (site : S) (axis : Fin 3) :
+    directionalPhaseCurrent bond offset (LeanGauge.advance h bond p s) site axis -
+      directionalPhaseCurrent bond offset s site axis =
+    ∑ e : E,
+      LeanGauge.Matter.point site (bond e).source * offset e axis *
+        (-( (bond e).weight / 19 ^ 2) *
+          ∑ k : Fin 3,
+            (LeanGauge.Matter.cross
+                (areaShift s (LeanGauge.advance h bond p s) (bond e).source k)
+                (LeanGauge.Matter.nativeArea s k (bond e).target) +
+             LeanGauge.Matter.cross
+                (LeanGauge.Matter.nativeArea s k (bond e).source)
+                (areaShift s (LeanGauge.advance h bond p s) (bond e).target k) +
+             LeanGauge.Matter.cross
+                (areaShift s (LeanGauge.advance h bond p s) (bond e).source k)
+                (areaShift s (LeanGauge.advance h bond p s) (bond e).target k))) := by
+  rw [directional_phase_current_step]
+  apply Finset.sum_congr rfl
+  intro e _
+  rw [native_step_flux_increment]
+
 end
 end FluidComponents
