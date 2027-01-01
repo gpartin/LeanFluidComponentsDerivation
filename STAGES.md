@@ -142,6 +142,13 @@ interface terms provide a three-direction spatial flux precursor, but a
 coordinate-face `T_ab` tensor, its continuum limit and physical fluid momentum
 identification remain open. Thus Stage 2 is not a Navier–Stokes derivation.
 
+`SpatialConsistency.lean` now proves the normalized C19 directional operator
+annihilates constants, returns an affine slope exactly, and has absolute
+directional weights summing to one. Consequently its error on a locally
+approximately affine scalar field is at most the largest neighbor sampling
+error. This is a verified geometric estimate; it does not yet bound the full
+nonlinear action residual along a live Ψ–χ history.
+
 ## Stage 3 — Inviscid continuum closure and pressure
 
 **Required.** Derive a controlled long-wave density/current and stress limit
@@ -198,7 +205,11 @@ and kernel axiom reports. The signed charge has not been identified with
 nonnegative fluid mass density. Stage 2 has a verified first transport step:
 `MomentumFlux.lean` expands the exact live full-vector exterior-area change
 and the next-step directed current and site-local directional current moment,
-with both Ψ and χ changes and their quadratic cross term. A full mechanical
-momentum density, regional spatial stress and long-wave lattice-residual bound
-remain open. Stages 3–5: open.
+with both Ψ and χ changes and their quadratic cross term. A full-field
+finite-region candidate momentum balance is proved in `SpatialStress.lean`,
+with kinetic and potential boundary terms and a retained lattice residual.
+`SpatialConsistency.lean` proves affine exactness and a local sampling-error
+bound. A coordinate-face stress tensor, long-wave bound on the nonlinear
+residual, and physical fluid-momentum identification remain open. Stages 3–5:
+open.
 No Navier–Stokes claim.

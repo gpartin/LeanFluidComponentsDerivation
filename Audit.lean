@@ -18,3 +18,6 @@ import LeanFluidComponentsDerivation
 #print axioms FluidComponents.region_spatial_form_eq_directional_work
 #print axioms FluidComponents.region_spatial_force_eq_negative_work
 #print axioms FluidComponents.c19_region_spatial_balance
+#print axioms FluidComponents.directional_coefficient_coordinate
+#print axioms FluidComponents.directional_affine_scalar
+#print axioms FluidComponents.directional_affine_error

@@ -23,6 +23,8 @@ the centered action update yields its momentum change. The balance separates
 kinetic and potential interface transfers from an explicit lattice translation
 residual. It does not yet prove that the residual vanishes in a continuum
 limit or that the interface transfers equal a fluid stress tensor.
+The C19 spatial readout also recovers local affine slopes exactly and has a
+verified maximum-error bound for approximately affine scalar samples.
 
 See [STAGES.md](STAGES.md) for the proof order, reuse map, acceptance
 conditions, and open gates. [RED_TEAM.md](RED_TEAM.md) records the current

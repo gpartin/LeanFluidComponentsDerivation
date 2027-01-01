@@ -34,6 +34,9 @@ Newtonian stress.
 - The public discovery refresh failed on DNS in this research session.
   Pinned local sources and an earlier public index were reviewed; current
   public coverage must be refreshed before a new cross-repository import.
+- Exact affine consistency and a scalar sampling-error bound control the
+  spatial stencil alone. They do not bound the nonlinear Ψ–χ translation
+  residual or prove that a live state remains smooth.
 
 ## Next precise proof target
 
