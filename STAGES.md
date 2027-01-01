@@ -256,13 +256,37 @@ uniform `p+q`. This is an exact nonvacuum moving-phase control, not a
 compressible fluid witness. Its pressure diagnostic cannot be plugged into
 the Stage 2 link tensor as a constitutive law without a moving-density family.
 
+`LocalWindowTransfer.lean` proves that the complete reciprocal Psi-chi force
+and centered update agree wherever both current neighbor shells and the two
+previous center layers agree. It then proves by induction that agreement of
+two freely evolving live histories propagates through a shrinking C19 window.
+`PeriodicWindow.lean` applies this to the exact integer-to-periodic cubic
+projection. `LocalStressTransfer.lean` proves that the full Stage 2 link
+tensor, including kinetic, area, and chi-spring terms, agrees on an interior
+link when the local fields agree. `BoxWindow.lean` gives an explicit cube:
+initial agreement through radius K implies identical origin-link stress at
+tick n whenever n+2 <= K. For 2K < L it additionally proves that the periodic
+projection is injective on the box, constructs finite initial fields matching
+any two infinite initial layers there, evolves those finite fields freely,
+and obtains the stress equality without assuming a finite history in advance.
+These are exact finite-speed and readout transfer theorems, not simulated
+trajectories or an assumed continuum law.
+
+The construction closes the finite preparation condition for any infinite
+native history. The registered Madelung provider remains at a different
+revision and legacy module boundary. Thus this result does not import its
+moving Choquard theorem, prove a moving-density stress limit, or determine
+pressure from the two density branches.
+
 **Still required for Stage 3:** bring the registered Madelung moving profile
 to a verified compatible owner pin or construct an equivalent moving-density
-native history; carry its joint Psi-chi residual and neighbor bounds into
-the Stage 2 tensor; then prove a continuum stress decomposition and Euler-like
-balance on that same family. The local Madelung checkout differs from the
-registered commit and was deliberately not imported. Test both Bogoliubov
-density branches before selecting a single pressure. Stage 3 remains open.
+native history; instantiate the finite-window bridge with its live force,
+carry its joint Psi-chi residual and neighbor bounds
+into the Stage 2 tensor, then prove a continuum stress decomposition and
+Euler-like balance on that same family. The local Madelung checkout differs
+from the registered commit and was deliberately not imported. Test both
+Bogoliubov density branches before selecting a single pressure. Stage 3
+remains open.
 
 ## Stage 4 — Viscous response
 

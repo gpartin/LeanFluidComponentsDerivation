@@ -63,6 +63,11 @@ Newtonian stress.
   requires an amplitude margin and a small exponential error budget; these
   may be too restrictive on hydrodynamic slow-time intervals. No occupied
   fluid family is certified by that abstract theorem alone.
+- The finite-window transfer constructs an exact periodic comparison for any
+  two infinite initial layers and preserves the full Ψ–χ stress on protected
+  interior links. It assumes the infinite history obeys the same local native
+  recurrence; it does not certify that the legacy Madelung moving profile
+  satisfies that interface or provide a slow-time continuum error bound.
 
 ## Next precise proof target
 

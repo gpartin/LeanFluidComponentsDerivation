@@ -44,11 +44,17 @@ complementary-region antisymmetry, and an exposed lattice potential-variation
 residual. A continuum stress, pressure, viscosity and Navier–Stokes equation
 remain open.
 
-Stage 3 has two partial results. The occupied local action fixes a
+Stage 3 has three partial results. The occupied local action fixes a
 fixed-χ matter pressure candidate `rho^2/4`, its slope `rho/2`, and reciprocal
 Ψ–χ cross responses. A separate exact live occupied traveling carrier exists,
 but Lean proves its matter density is uniform across the lattice. Neither
-result connects the full link tensor to a moving-density Euler balance, so
+result connects the full link tensor to a moving-density Euler balance. The
+third result proves exact finite-speed transfer of both live fields and the
+full link stress between an infinite C19 history and a freely evolved finite
+periodic history. Any two infinite initial layers can be copied to a wide
+finite box, giving equal interior stress for a specified finite time. This
+removes a finite-boundary preparation obstacle, but the moving Madelung
+history and controlled continuum stress limit have not been connected.
 Stage 3 remains open.
 
 See [STAGES.md](STAGES.md) for the proof order, reuse map, acceptance

@@ -26,7 +26,7 @@ noncomputable section
 
 /-- Endpoint work carried by one directed C19 bond in the selected spatial
 momentum direction. Both native field families enter the endpoint gradient. -/
-def c19PotentialLink {S : Type} [Fintype S]
+def c19PotentialLink {S : Type}
     (g : C19Lattice S) (axis : Fin 3) (now : State S)
     (e : C19Edge S) : ℝ :=
   let b := c19Bond g e
@@ -36,7 +36,7 @@ def c19PotentialLink {S : Type} [Fintype S]
     (atSite (c19DirectionalState g axis now) b.target)
 
 /-- Exact directed-link contribution to one centered momentum increment. -/
-def c19MomentumLink {S : Type} [Fintype S]
+def c19MomentumLink {S : Type}
     (h : ℝ) (g : C19Lattice S) (axis : Fin 3)
     (old now : State S) (e : C19Edge S) : ℝ :=
   -h * c19PotentialLink g axis now e +
@@ -95,7 +95,7 @@ theorem c19_link_length_sq_ne_zero (d : C19Neighbor) :
 /-- Three-by-three spatial flux readout on a C19 link: a is momentum
 direction and b is coordinate transport direction. The link length factor
 splits diagonal bonds without assigning an extra field to a cube. -/
-def c19SpatialFluxTensor {S : Type} [Fintype S]
+def c19SpatialFluxTensor {S : Type}
     (h : ℝ) (g : C19Lattice S) (old now : State S)
     (a b : Fin 3) (e : C19Edge S) : ℝ :=
   (c19Coord b e.2 : ℝ) / c19LinkLengthSq e.2 *

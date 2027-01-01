@@ -57,3 +57,13 @@ import LeanFluidComponentsDerivation
 #print axioms FluidComponents.fixed_chi_local_pressure_slope
 #print axioms FluidComponents.calibration_total_matter_density
 #print axioms FluidComponents.matched_carrier_live_and_occupied
+#print axioms FluidComponents.vector_force_local_transfer
+#print axioms FluidComponents.native_step_local_transfer
+#print axioms FluidComponents.vector_history_finite_speed_transfer
+#print axioms FluidComponents.infinite_to_periodic_finite_window
+#print axioms FluidComponents.infinite_to_periodic_stress_window
+#print axioms FluidComponents.box_stress_origin_exact
+#print axioms FluidComponents.periodic_projection_injective_on_box
+#print axioms FluidComponents.periodic_preparation_matches
+#print axioms FluidComponents.periodic_run_step
+#print axioms FluidComponents.box_stress_origin_from_prepared

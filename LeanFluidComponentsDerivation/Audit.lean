@@ -6,7 +6,7 @@ Authors: Greg D. Partin
 
 module
 
-import LeanFluidComponentsDerivation.OccupiedCarrier
+import LeanFluidComponentsDerivation.BoxWindow
 
 #check FluidComponents.fourth_moment_isotropic
 #check FluidComponents.third_moment_zero
@@ -24,9 +24,29 @@ import LeanFluidComponentsDerivation.OccupiedCarrier
 #check FluidComponents.fixed_chi_local_pressure_slope
 #check FluidComponents.matched_carrier_clock_occupation
 #check FluidComponents.matched_carrier_live_and_occupied
+#check FluidComponents.vector_force_local_transfer
+#check FluidComponents.native_step_local_transfer
+#check FluidComponents.vector_history_finite_speed_transfer
+#check FluidComponents.infinite_to_periodic_finite_window
+#check FluidComponents.infinite_to_periodic_stress_window
+#check FluidComponents.box_stress_origin_exact
+#check FluidComponents.periodic_projection_injective_on_box
+#check FluidComponents.periodic_preparation_matches
+#check FluidComponents.periodic_run_step
+#check FluidComponents.box_stress_origin_from_prepared
 
 #print axioms FluidComponents.fourth_moment_isotropic
 #print axioms FluidComponents.region_continuity
 #print axioms FluidComponents.fixed_chi_local_pressure
 #print axioms FluidComponents.onsite_chi_force_matter_response
 #print axioms FluidComponents.matched_carrier_live_and_occupied
+#print axioms FluidComponents.vector_force_local_transfer
+#print axioms FluidComponents.native_step_local_transfer
+#print axioms FluidComponents.vector_history_finite_speed_transfer
+#print axioms FluidComponents.infinite_to_periodic_finite_window
+#print axioms FluidComponents.infinite_to_periodic_stress_window
+#print axioms FluidComponents.box_stress_origin_exact
+#print axioms FluidComponents.periodic_projection_injective_on_box
+#print axioms FluidComponents.periodic_preparation_matches
+#print axioms FluidComponents.periodic_run_step
+#print axioms FluidComponents.box_stress_origin_from_prepared
