@@ -25,6 +25,10 @@ residual. It does not yet prove that the residual vanishes in a continuum
 limit or that the interface transfers equal a fluid stress tensor.
 The C19 spatial readout also recovers local affine slopes exactly and has a
 verified maximum-error bound for approximately affine scalar samples.
+The full action momentum residual is now expressed entirely through
+neighbor-minus-center Ψ–χ differences. Lean bounds one native step and any
+finite run under an explicit uniform per-bond force-work condition; proving
+that condition from initial data remains open.
 
 See [STAGES.md](STAGES.md) for the proof order, reuse map, acceptance
 conditions, and open gates. [RED_TEAM.md](RED_TEAM.md) records the current

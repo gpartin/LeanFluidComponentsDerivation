@@ -3,4 +3,5 @@ import LeanFluidComponentsDerivation.CenteredMomentum
 import LeanFluidComponentsDerivation.C19SpatialMomentum
 import LeanFluidComponentsDerivation.SpatialStress
 import LeanFluidComponentsDerivation.SpatialConsistency
+import LeanFluidComponentsDerivation.TranslationResidual
 import LeanFluidComponentsDerivation.Audit

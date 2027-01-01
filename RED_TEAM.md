@@ -37,6 +37,9 @@ Newtonian stress.
 - Exact affine consistency and a scalar sampling-error bound control the
   spatial stencil alone. They do not bound the nonlinear Ψ–χ translation
   residual or prove that a live state remains smooth.
+- The new finite-time momentum-drift theorem assumes the per-bond live
+  force-work estimate at each layer. It does not derive persistence from two
+  prepared layers; it therefore cannot establish continuum stress by itself.
 
 ## Next precise proof target
 

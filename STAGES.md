@@ -149,6 +149,29 @@ approximately affine scalar field is at most the largest neighbor sampling
 error. This is a verified geometric estimate; it does not yet bound the full
 nonlinear action residual along a live Ψ–χ history.
 
+The next missing implication is quantitative: rewrite the already proved
+`c19TranslationResidual` as neighbor-minus-center work against C19Core's
+`siteGradient`, then bound it by a stated per-bond work estimate. This directly
+reuses `c19_linked_momentum_action_residual` at owner revision
+`b69df9a7863ac81a8d03ec06fa7e804553705f39`, the pinned C19Core
+`siteGradient` at `0604380407f4bf6806e378802ae226bcc0826383`, and
+`directional_abs_coefficient_sum_one` in this owner. No provider yet establishes
+the required smoothness estimate on a live nonlinear history. The theorem must
+therefore keep that estimate as an explicit hypothesis and must not present it
+as full long-wave convergence. Local proof discovery was rerun for this goal;
+public refresh remains blocked by DNS.
+
+`TranslationResidual.lean` now proves that centered rewrite, an exact
+per-site bound with no C19 weight amplification, and a full-lattice bound
+proportional to the number of sites. It applies the bound to the actual
+synchronous two-field update and proves a finite-time drift estimate for an
+arbitrary freely evolving history when the same native per-bond force-work
+bound holds at every layer. This is a conditional analytic estimate, not a
+simulation or a proof that initial smoothness persists. The next obligation
+is to derive the uniform per-bond estimate from an admissible occupied
+initial-data class and native energy/control inequalities. A coordinate-face
+stress tensor and its continuum identification also remain open.
+
 ## Stage 3 — Inviscid continuum closure and pressure
 
 **Required.** Derive a controlled long-wave density/current and stress limit
@@ -209,7 +232,9 @@ with both Ψ and χ changes and their quadratic cross term. A full-field
 finite-region candidate momentum balance is proved in `SpatialStress.lean`,
 with kinetic and potential boundary terms and a retained lattice residual.
 `SpatialConsistency.lean` proves affine exactness and a local sampling-error
-bound. A coordinate-face stress tensor, long-wave bound on the nonlinear
-residual, and physical fluid-momentum identification remain open. Stages 3–5:
+bound. `TranslationResidual.lean` proves conditional one-step and finite-time
+momentum drift estimates along full live histories. A native theorem preserving
+the necessary neighbor-work bound from initial data, a coordinate-face stress
+tensor, and physical fluid-momentum identification remain open. Stages 3–5:
 open.
 No Navier–Stokes claim.

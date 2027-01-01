@@ -21,3 +21,7 @@ import LeanFluidComponentsDerivation
 #print axioms FluidComponents.directional_coefficient_coordinate
 #print axioms FluidComponents.directional_affine_scalar
 #print axioms FluidComponents.directional_affine_error
+#print axioms FluidComponents.translation_residual_centered
+#print axioms FluidComponents.translation_residual_abs_le
+#print axioms FluidComponents.linked_momentum_drift_abs_le
+#print axioms FluidComponents.linked_momentum_history_drift_abs_le
