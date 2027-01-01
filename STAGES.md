@@ -174,6 +174,25 @@ is to derive the uniform per-bond estimate from an admissible occupied
 initial-data class and native energy/control inequalities. A coordinate-face
 stress tensor and its continuum identification also remain open.
 
+The next proof target is the *propagation* of neighbor differences, rather
+than assuming a separate bound at every layer. Reuse the compiled
+`advance_atSite` and `acceleration_eq_neg_gradient` applications from
+`CenteredMomentum.lean` and C19Core pin
+`0604380407f4bf6806e378802ae226bcc0826383`. The missing implication is
+an exact edge-difference recurrence plus an action-force spatial Lipschitz
+estimate. A generic recurrence alone will not prove that the initial field
+class stays smooth; the force-difference estimate must retain both Ψ and χ.
+
+`NeighborDynamics.lean` now closes those two immediate implications for the
+full action: it proves the exact recurrence, obtains the spatial Lipschitz
+constant from C19Core's smooth 19-site force patch, verifies neighbor
+commutation for the actual periodic cube, and combines these into a one-step
+bound. The bound explicitly requires a current-layer amplitude cap and a
+current-layer bond-difference cap. The next unsolved implication is a
+long-time bootstrap deriving those caps from two initial layers and native
+energy or dispersive control. The direct triangle estimate is insufficient
+for a slow-time fluid limit because it permits rapid growth.
+
 ## Stage 3 — Inviscid continuum closure and pressure
 
 **Required.** Derive a controlled long-wave density/current and stress limit

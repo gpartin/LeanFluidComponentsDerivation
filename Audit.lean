@@ -26,3 +26,11 @@ import LeanFluidComponentsDerivation
 #print axioms FluidComponents.linked_momentum_drift_abs_le
 #print axioms FluidComponents.linked_momentum_history_drift_abs_le
 #print axioms FluidComponents.normalized_history_drift_abs_le
+#print axioms FluidComponents.edge_difference_advance
+#print axioms FluidComponents.edge_difference_action_gradient
+#print axioms FluidComponents.edge_difference_norm_next
+#print axioms FluidComponents.action_force_spatial_lipschitz
+#print axioms FluidComponents.force_patch_spatial_bound
+#print axioms FluidComponents.periodic_c19_commuting
+#print axioms FluidComponents.action_gradient_from_field_bound
+#print axioms FluidComponents.edge_difference_bounded_step

@@ -30,6 +30,11 @@ neighbor-minus-center Ψ–χ differences. Lean bounds one native step and any
 finite run under an explicit uniform per-bond force-work condition, including
 a bound per site independent of lattice size; proving
 that condition from initial data remains open.
+The latest `NeighborDynamics.lean` proof supplies the exact full-field
+neighbor recurrence and a local action-force Lipschitz estimate on periodic
+C19 geometry. It closes the one-step spatial estimate under explicit live
+amplitude and neighbor-difference bounds; their long-time persistence from
+prepared initial layers remains the Stage 2 gate.
 
 See [STAGES.md](STAGES.md) for the proof order, reuse map, acceptance
 conditions, and open gates. [RED_TEAM.md](RED_TEAM.md) records the current

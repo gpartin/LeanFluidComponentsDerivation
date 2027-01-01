@@ -40,11 +40,19 @@ Newtonian stress.
 - The new finite-time momentum-drift theorem assumes the per-bond live
   force-work estimate at each layer. It does not derive persistence from two
   prepared layers; it therefore cannot establish continuum stress by itself.
+- `NeighborDynamics.lean` now proves the exact two-field neighbor recurrence,
+  the bounded-patch action-force Lipschitz estimate, cubic neighbor
+  commutation, and a one-step spatial bound on the actual periodic geometry.
+  The estimate assumes the current-layer amplitude and bond-difference
+  budgets. Iterating its triangle-inequality form alone permits growth; it
+  does not prove a small long-wave bound over a fluid observation interval.
 
 ## Next precise proof target
 
-Bound the explicit lattice translation residual in a controlled long-wave
-limit and resolve each interface transfer into a coordinate-face stress
+Establish an energy or dispersive bootstrap that keeps the full live field
+differences small from the two prepared layers over the observation interval;
+then use the now-proved action-force bound to control the translation residual.
+Resolve each interface transfer into a coordinate-face stress
 component. Then identify which positive material density and velocity, if any,
 share that balance on the same freely evolving state. Import the Madelung
 polarized theorem only after checking its exact type and compatible pins in
