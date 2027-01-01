@@ -217,14 +217,21 @@ constitutive identification belong to Stage 3 and Stage 4.
 ## Stage 3 — Inviscid continuum closure and pressure
 
 **Required.** Derive a controlled long-wave density/current and stress limit
-from the *same* live histories. Separate convective stress, χ force,
+from the same native equations, using a declared smooth class of exact
+solutions or a rigorously bounded asymptotic family. No particle trajectory,
+particular moving Choquard profile, or simulation is required for this
+mathematical component theorem. Separate convective stress, χ force,
 quantum/dispersive stress, and isotropic pressure. Use the occupied acoustic
 branches to test, rather than presume, a one-component equation of state.
 If two slow branches remain, the appropriate target may be a two-fluid or
 multi-component balance, not ordinary single-fluid Euler.
 
-**Pass:** a nonzero moving native family, explicit error bounds, a pressure
-derivative fixed by the action, and an identified Euler-like balance.
+**Pass:** a nonvacuous class of native states and hypotheses, a theorem
+deriving the weak or strong inviscid balance from the exact C19 update with
+explicit lattice/time remainders, and an action-derived pressure response
+that accounts for both occupied acoustic branches. Merely assuming the
+continuum balance or convergence of the full stress is not a pass. A
+particular moving packet is an optional later application, not the gate.
 
 ### Stage 3 first proof target and reuse boundary (2027-01-01)
 
@@ -304,21 +311,21 @@ budgets needed for each edge explicit. It also bounds both endpoint-gradient
 errors of a potential link and transfers the potential and kinematic budgets
 to each component of the exact C19 spatial flux tensor, retaining the `h`
 and `1/h` factors. These are conditional link estimates; no uniform
-moving-profile hypotheses have yet been discharged. The Madelung provider's moving-profile
-proof has been strengthened on owner PR #6 to export its incoming temporal
-bounds while preserving the prior public theorem. That owner PR has passed
-local build and audit and awaits its hosted checks.
+moving-profile hypotheses have yet been discharged. The Madelung provider's
+moving-profile proof now exports its incoming temporal bounds while preserving
+the prior public theorem. Its owner PR #6 passed both hosted checks and merged
+at `26a3771ab00e1b72f2ac5d0a53d7a215b5badd28`. This remains a separate
+mathematical application, not a required simulation for Stage 3.
 
-**Still required for Stage 3:** compile a consumer application of the
-registered Madelung moving profile (its exact revision is fetched and the
-relevant proof files match the inspected local sources); export or derive
-the aligned temporal-increment bounds; combine the action-derived potential,
-kinematic and chi-spring stress errors into one uniform tensor estimate;
-then prove its continuum decomposition and Euler-like balance on the same
-moving-density family. The provider remains a legacy Lean module and has
-not been silently imported into this module project. Test both
-Bogoliubov density branches before selecting a single pressure. Stage 3
-remains open.
+**Still required for Stage 3:** use the exact Stage 2 native balance to
+derive a weak inviscid balance for a declared smooth native field class;
+prove the C19 spatial Taylor remainders and centered-time remainder from
+the stated regularity bounds; identify each term of the full action-derived
+stress and the χ force in that balance; and compare both Bogoliubov density
+branches before selecting any scalar pressure. The Madelung moving profile
+and its newly exported incoming bounds are available for an independent
+application, but are no longer prerequisites for this rules-only proof.
+Stage 3 remains open.
 
 The registered Bogoliubov source `bee7f5d0f3cae8ac9c81e5d6540b81ededb86b5b`
 already proves `two_matter_sound_speeds`: the same occupied preparation has
@@ -333,18 +340,17 @@ remains explicit. An actual consumer import/application is still required.
 ### Active Stage 3 execution checkpoint
 
 Do not mark Stage 3 complete at a helper lemma, a provider build, or a
-conditional tensor estimate. Resume in this order: (1) wait for both owner
-checks on Madelung PR #6, merge the exported incoming-bound interface into
-its owner main if green, and pin that exact revision; (2) make a reviewed
-dependency/legacy-module bridge and compile one application of the exported
-moving-history theorem in the fluid consumer; (3) discharge the explicit
-potential-gradient, temporal-increment and amplitude hypotheses of
-`abs_spatial_flux_tensor_error_le` on that same moving history; (4) pass to
-the controlled continuum stress and Euler-like balance; (5) compare both
-occupied density branches before declaring a scalar pressure law. A failed
-step must record the specific missing implication or counterexample. Keep
-the canonical action fixed and do not report a conditional bound as the
-requested Stage 3 pass.
+conditional tensor estimate. Resume in this order: (1) state the precise
+smooth native solution/asymptotic hypotheses and exhibit a nonempty member;
+(2) prove the C19 summation-by-parts and Taylor-remainder bridge from the
+exact Stage 2 flux and pinning residual to a weak continuum balance;
+(3) derive the continuum stress and χ source term from the declared action,
+without inserting an Euler law as a hypothesis; (4) identify the pressure
+response while preserving the two occupied acoustic branches. The Madelung
+moving-profile theorem can test this general result later. A failed step
+must record the specific missing implication or counterexample. Keep the
+canonical action fixed and do not report a conditional identity with an
+assumed continuum limit as the requested Stage 3 pass.
 
 ## Stage 4 — Viscous response
 
