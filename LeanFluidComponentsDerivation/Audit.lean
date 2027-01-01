@@ -99,5 +99,9 @@ import LeanFluidComponentsDerivation.StressPairBound
 #print axioms FluidComponents.scalar_velocity_error_of_force_bounds
 #print axioms FluidComponents.abs_c3RealPair_le
 #print axioms FluidComponents.abs_pair_le
+#print axioms FluidComponents.abs_pair_difference_le
+#print axioms FluidComponents.abs_potential_link_error_le
 #print axioms FluidComponents.sitePairAbsoluteBound_le
 #print axioms FluidComponents.abs_kinematic_edge_error_le
+#print axioms FluidComponents.abs_momentum_link_error_le
+#print axioms FluidComponents.abs_spatial_flux_tensor_error_le

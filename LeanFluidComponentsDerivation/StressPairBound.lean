@@ -42,6 +42,63 @@ theorem abs_pair_le (u v : SiteVector) :
   exact (abs_add_le _ _).trans
     (add_le_add (abs_c3RealPair_le u.1 v.1) (abs_c3RealPair_le u.2 v.2))
 
+/-- A real-pairing difference has one field-error contribution from each
+argument. This applies to either endpoint of the native potential link. -/
+theorem abs_pair_difference_le (x y X Y : SiteVector) :
+    |pair x y - pair X Y| ≤
+      sitePairAbsoluteBound (x - X) y +
+        sitePairAbsoluteBound X (y - Y) := by
+  rw [pair_difference]
+  exact (abs_add_le _ _).trans
+    (add_le_add (abs_pair_le _ _) (abs_pair_le _ _))
+
+/-- The complete potential-link error exposes the two endpoint-gradient
+errors and the two errors in the native directional state. No endpoint is
+discarded. -/
+theorem abs_potential_link_error_le {S : Type} (g : C19Lattice S)
+    (axis : Fin 3) (now ref : State S) (e : C19Edge S) :
+    let b := c19Bond g e
+    |c19PotentialLink g axis now e - c19PotentialLink g axis ref e| ≤
+      sitePairAbsoluteBound
+          (endpointGradient now b b.source - endpointGradient ref b b.source)
+          (atSite (c19DirectionalState g axis now) b.source) +
+      sitePairAbsoluteBound
+          (endpointGradient ref b b.source)
+          (atSite (c19DirectionalState g axis now) b.source -
+            atSite (c19DirectionalState g axis ref) b.source) +
+      sitePairAbsoluteBound
+          (endpointGradient now b b.target - endpointGradient ref b b.target)
+          (atSite (c19DirectionalState g axis now) b.target) +
+      sitePairAbsoluteBound
+          (endpointGradient ref b b.target)
+          (atSite (c19DirectionalState g axis now) b.target -
+            atSite (c19DirectionalState g axis ref) b.target) := by
+  dsimp only
+  let b := c19Bond g e
+  let xs := endpointGradient now b b.source
+  let xr := endpointGradient ref b b.source
+  let ys := atSite (c19DirectionalState g axis now) b.source
+  let yr := atSite (c19DirectionalState g axis ref) b.source
+  let Xs := endpointGradient now b b.target
+  let Xr := endpointGradient ref b b.target
+  let Ys := atSite (c19DirectionalState g axis now) b.target
+  let Yr := atSite (c19DirectionalState g axis ref) b.target
+  change |(pair xs ys + pair Xs Ys) - (pair xr yr + pair Xr Yr)| ≤
+      sitePairAbsoluteBound (xs - xr) ys + sitePairAbsoluteBound xr (ys - yr) +
+      sitePairAbsoluteBound (Xs - Xr) Ys + sitePairAbsoluteBound Xr (Ys - Yr)
+  calc
+    |(pair xs ys + pair Xs Ys) - (pair xr yr + pair Xr Yr)| =
+        |(pair xs ys - pair xr yr) + (pair Xs Ys - pair Xr Yr)| := by ring
+    _ ≤ |pair xs ys - pair xr yr| + |pair Xs Ys - pair Xr Yr| :=
+      abs_add_le _ _
+    _ ≤ (sitePairAbsoluteBound (xs - xr) ys +
+          sitePairAbsoluteBound xr (ys - yr)) +
+        (sitePairAbsoluteBound (Xs - Xr) Ys +
+          sitePairAbsoluteBound Xr (Ys - Yr)) :=
+      add_le_add (abs_pair_difference_le xs ys xr yr)
+        (abs_pair_difference_le Xs Ys Xr Yr)
+    _ = _ := by ring
+
 private theorem abs_four_sum_le (a b c d : ℝ) :
     |a + b + c + d| ≤ |a| + |b| + |c| + |d| := by
   calc
@@ -138,6 +195,65 @@ theorem abs_kinematic_edge_error_le {S : Type} (g : C19Lattice S)
       · exact abs_pair_le _ _
       · exact abs_pair_le _ _
       · exact abs_pair_le _ _
+
+/-- The native momentum-link error combines the two-endpoint potential
+gradient error and the temporal kinematic error, retaining their exact
+timestep factors. This is the link-level tensor budget before a continuum
+limit or a moving-profile application. -/
+theorem abs_momentum_link_error_le {S : Type}
+    (h : ℝ) (hh : h ≠ 0) (g : C19Lattice S)
+    (axis : Fin 3) (old now refOld refNow : State S) (e : C19Edge S)
+    (P K : ℝ)
+    (hpot : |c19PotentialLink g axis now e -
+      c19PotentialLink g axis refNow e| ≤ P)
+    (hkin : |c19KinematicEdge g axis old now e -
+      c19KinematicEdge g axis refOld refNow e| ≤ K) :
+    |c19MomentumLink h g axis old now e -
+      c19MomentumLink h g axis refOld refNow e| ≤
+      |h| * P + K / |h| := by
+  have hpos : 0 < |h| := abs_pos.mpr hh
+  calc
+    |c19MomentumLink h g axis old now e -
+        c19MomentumLink h g axis refOld refNow e| =
+        |-h * (c19PotentialLink g axis now e -
+          c19PotentialLink g axis refNow e) +
+          (c19KinematicEdge g axis old now e -
+            c19KinematicEdge g axis refOld refNow e) / h| := by
+      unfold c19MomentumLink
+      ring
+    _ ≤ |-h * (c19PotentialLink g axis now e -
+          c19PotentialLink g axis refNow e)| +
+        |(c19KinematicEdge g axis old now e -
+          c19KinematicEdge g axis refOld refNow e) / h| :=
+      abs_add_le _ _
+    _ = |h| * |c19PotentialLink g axis now e -
+          c19PotentialLink g axis refNow e| +
+        |c19KinematicEdge g axis old now e -
+          c19KinematicEdge g axis refOld refNow e| / |h| := by
+      simp [abs_mul, abs_div]
+    _ ≤ |h| * P + K / |h| := by
+      gcongr
+
+/-- The exact C19 tensor component inherits the native link budget with
+its geometric coordinate factor. The remaining task is to supply uniform
+field, force and reference bounds for one live moving history. -/
+theorem abs_spatial_flux_tensor_error_le {S : Type}
+    (h : ℝ) (hh : h ≠ 0) (g : C19Lattice S)
+    (a b : Fin 3) (old now refOld refNow : State S) (e : C19Edge S)
+    (P K : ℝ)
+    (hpot : |c19PotentialLink g a now e -
+      c19PotentialLink g a refNow e| ≤ P)
+    (hkin : |c19KinematicEdge g a old now e -
+      c19KinematicEdge g a refOld refNow e| ≤ K) :
+    |c19SpatialFluxTensor h g old now a b e -
+      c19SpatialFluxTensor h g refOld refNow a b e| ≤
+      |(c19Coord b e.2 : ℝ) / c19LinkLengthSq e.2| *
+        (|h| * P + K / |h|) := by
+  unfold c19SpatialFluxTensor
+  rw [← mul_sub, abs_mul]
+  exact mul_le_mul_of_nonneg_left
+    (abs_momentum_link_error_le h hh g a old now refOld refNow e P K hpot hkin)
+    (abs_nonneg _)
 
 end
 end FluidComponents

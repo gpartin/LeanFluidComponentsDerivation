@@ -300,7 +300,11 @@ increment, starting from matched initial layers. These are quantitative
 transfer lemmas, not yet a moving-profile application or continuum limit.
 `StressPairBound.lean` now bounds all four native kinematic-edge pairings and
 their componentwise size. This makes the temporal-increment and position
-budgets needed for each edge explicit. The Madelung provider's moving-profile
+budgets needed for each edge explicit. It also bounds both endpoint-gradient
+errors of a potential link and transfers the potential and kinematic budgets
+to each component of the exact C19 spatial flux tensor, retaining the `h`
+and `1/h` factors. These are conditional link estimates; no uniform
+moving-profile hypotheses have yet been discharged. The Madelung provider's moving-profile
 proof has been strengthened on owner PR #6 to export its incoming temporal
 bounds while preserving the prior public theorem. That owner PR has passed
 local build and audit and awaits its hosted checks.
