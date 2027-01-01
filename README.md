@@ -27,7 +27,8 @@ The C19 spatial readout also recovers local affine slopes exactly and has a
 verified maximum-error bound for approximately affine scalar samples.
 The full action momentum residual is now expressed entirely through
 neighbor-minus-center Ψ–χ differences. Lean bounds one native step and any
-finite run under an explicit uniform per-bond force-work condition; proving
+finite run under an explicit uniform per-bond force-work condition, including
+a bound per site independent of lattice size; proving
 that condition from initial data remains open.
 
 See [STAGES.md](STAGES.md) for the proof order, reuse map, acceptance

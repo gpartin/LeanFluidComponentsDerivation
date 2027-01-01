@@ -25,3 +25,4 @@ import LeanFluidComponentsDerivation
 #print axioms FluidComponents.translation_residual_abs_le
 #print axioms FluidComponents.linked_momentum_drift_abs_le
 #print axioms FluidComponents.linked_momentum_history_drift_abs_le
+#print axioms FluidComponents.normalized_history_drift_abs_le

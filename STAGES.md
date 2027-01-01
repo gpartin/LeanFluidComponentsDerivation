@@ -166,7 +166,9 @@ per-site bound with no C19 weight amplification, and a full-lattice bound
 proportional to the number of sites. It applies the bound to the actual
 synchronous two-field update and proves a finite-time drift estimate for an
 arbitrary freely evolving history when the same native per-bond force-work
-bound holds at every layer. This is a conditional analytic estimate, not a
+bound holds at every layer. A normalized theorem divides by site count and
+keeps the drift estimate independent of lattice size. This is a conditional
+analytic estimate, not a
 simulation or a proof that initial smoothness persists. The next obligation
 is to derive the uniform per-bond estimate from an admissible occupied
 initial-data class and native energy/control inequalities. A coordinate-face

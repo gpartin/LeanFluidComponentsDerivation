@@ -194,5 +194,29 @@ theorem linked_momentum_history_drift_abs_le {S : Type} [Fintype S]
         push_cast
         ring
 
+/-- Dividing by the number of sites gives a size-independent finite-time
+momentum-density estimate. Its live per-bond hypothesis remains explicit. -/
+theorem normalized_history_drift_abs_le {S : Type} [Fintype S]
+    (h : ℝ) (hh : h ≠ 0) (g : C19Lattice S)
+    (axis : Fin 3) (history : ℕ → State S) (E : ℝ)
+    (hcard : 0 < (Fintype.card S : ℝ))
+    (hstep : ∀ n : ℕ, history (n + 2) =
+      LeanGauge.advance h (c19Bond g) (history n) (history (n + 1)))
+    (hwork : ∀ n : ℕ, ∀ i : S, ∀ d : C19Neighbor,
+      |pair (siteGradient (history (n + 1)) (c19Bond g) i)
+        (atSite (history (n + 1)) (g.neighbor i d) -
+          atSite (history (n + 1)) i)| ≤ E)
+    (n : ℕ) :
+    |c19LinkedMomentum h g axis (history n) (history (n + 1)) -
+      c19LinkedMomentum h g axis (history 0) (history 1)| /
+        (Fintype.card S : ℝ) ≤ (n : ℝ) * |h| * E := by
+  apply (div_le_iff₀ hcard).2
+  calc
+    _ ≤ (n : ℝ) *
+      (|h| * ((Fintype.card S : ℝ) * E)) :=
+        linked_momentum_history_drift_abs_le h hh g axis history E
+          hstep hwork n
+    _ = ((n : ℝ) * |h| * E) * (Fintype.card S : ℝ) := by ring
+
 end
 end FluidComponents
