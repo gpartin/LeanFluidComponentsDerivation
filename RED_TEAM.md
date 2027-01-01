@@ -68,10 +68,13 @@ Newtonian stress.
   interior links. It assumes the infinite history obeys the same local native
   recurrence; it does not certify that the legacy Madelung moving profile
   satisfies that interface or provide a slow-time continuum error bound.
-- The new polarized adapter proves that exact two-scalar centered equations
-  imply the full native vector recurrence, but no theorem here supplies those
-  hypotheses for the moving Choquard witness. Its legacy source module and
-  current registered pin still need a compiled consumer application.
+- The polarized adapter proves that exact two-scalar centered equations imply
+  the full native vector recurrence. The new internal-basis theorem proves
+  that the legacy Madelung component assignment preserves the full force,
+  live history and spatial stress. It does not prove that the registered
+  moving Choquard witness satisfies the adapter's hypotheses. That legacy
+  source is not importable by this module project at its currently available
+  local pin; the accepted pin and a compiled consumer application remain open.
 
 ## Next precise proof target
 

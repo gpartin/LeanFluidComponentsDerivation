@@ -69,3 +69,9 @@ import LeanFluidComponentsDerivation
 #print axioms FluidComponents.box_stress_origin_from_prepared
 #print axioms FluidComponents.polarized_scalar_history_live
 #print axioms FluidComponents.polarized_two_field_history_live
+#print axioms FluidComponents.spatial_flux_tensor_swap
+#print axioms FluidComponents.legacy_polarized_stress_eq
+#print axioms FluidComponents.vector_force_swap
+#print axioms FluidComponents.swapped_vector_history_live
+#print axioms FluidComponents.legacy_polarized_history_live
+#print axioms FluidComponents.legacy_polarized_stress_finite_window

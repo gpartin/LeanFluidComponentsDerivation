@@ -51,9 +51,11 @@ theorem polarized_scalar_history_live (h : ℝ)
     fin_cases j <;> simp [polarizedLayer, Complex.real_smul,
       ← Complex.ofReal_pow, hb n i, hc n i]
 
-/-- The two-scalar Madelung sector is closed under the same live native
-recurrence, provided its two exact scalar equations are verified. The absent
-third component is a structural zero, not a held regulator. -/
+/-- The C19Core two-scalar polarized sector is closed under the same live
+native recurrence, provided its two exact scalar equations are verified. The
+absent third component is a structural zero, not a held regulator. The legacy
+Madelung source embeds its two fields in the opposite internal components;
+an internal-basis and stress-readout comparison is still required there. -/
 theorem polarized_two_field_history_live (h : ℝ)
     (a b : ℕ → InfiniteCubicSite → ℂ)
     (ha : ∀ n i, a (n + 2) i =

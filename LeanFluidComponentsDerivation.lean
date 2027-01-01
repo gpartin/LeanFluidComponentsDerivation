@@ -14,4 +14,5 @@ import LeanFluidComponentsDerivation.PeriodicWindow
 import LeanFluidComponentsDerivation.LocalStressTransfer
 import LeanFluidComponentsDerivation.BoxWindow
 import LeanFluidComponentsDerivation.PolarizedHistoryBridge
+import LeanFluidComponentsDerivation.InternalBasisSymmetry
 import LeanFluidComponentsDerivation.Audit

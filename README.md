@@ -55,8 +55,13 @@ periodic history. Any two infinite initial layers can be copied to a wide
 finite box, giving equal interior stress for a specified finite time. This
 removes a finite-boundary preparation obstacle, but the moving Madelung
 history and controlled continuum stress limit have not been connected. A
-checked adapter shows how the two scalar Madelung recurrences imply the full
-live vector recurrence; applying its moving Choquard theorem is still open.
+checked adapter shows how the C19Core two-scalar polarized recurrences imply
+the full live vector recurrence. `InternalBasisSymmetry.lean` proves that the
+legacy Madelung component assignment preserves the complete native force,
+live history and spatial stress, then supplies an exact finite-window stress
+theorem for any history satisfying those two scalar recurrences. Applying the
+registered moving Choquard theorem and proving its continuum stress limit
+remain open.
 Stage 3 remains open.
 
 See [STAGES.md](STAGES.md) for the proof order, reuse map, acceptance

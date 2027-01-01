@@ -279,11 +279,16 @@ moving Choquard theorem, prove a moving-density stress limit, or determine
 pressure from the two density branches.
 
 `PolarizedHistoryBridge.lean` applies C19Core's exact invariant-polarization
-force theorem to prove that three scalar centered recurrences, and in
-particular the two-scalar Madelung sector, imply the complete live vector
-history recurrence used above. The unused third chi component vanishes by
-the native force. This is a checked theorem interface; the legacy moving
-Choquard proof has not yet been applied through it at a compatible pin.
+force theorem to prove that three scalar centered recurrences, and its
+two-scalar restriction, imply the complete live vector history recurrence.
+The unused third chi component vanishes by the native force. The legacy
+Madelung source embeds Psi and chi in opposite internal components from this
+C19Core representative. `InternalBasisSymmetry.lean` now proves an exact
+internal swap of the full force and live history, plus invariance of the
+spatial stress and an exact finite-window stress theorem for any history
+satisfying the two scalar recurrences. This closes the basis/readout
+equivalence without changing the action. The registered moving Choquard proof
+still requires a compiled application to this interface.
 
 **Still required for Stage 3:** bring the registered Madelung moving profile
 to a verified compatible owner pin or construct an equivalent moving-density
