@@ -8,6 +8,7 @@ module
 
 import LeanFluidComponentsDerivation.TemporalErrorTransfer
 import LeanFluidComponentsDerivation.StressPairBound
+import LeanFluidComponentsDerivation.WeakMomentumBalance
 
 #check FluidComponents.fourth_moment_isotropic
 #check FluidComponents.third_moment_zero
@@ -105,3 +106,7 @@ import LeanFluidComponentsDerivation.StressPairBound
 #print axioms FluidComponents.abs_kinematic_edge_error_le
 #print axioms FluidComponents.abs_momentum_link_error_le
 #print axioms FluidComponents.abs_spatial_flux_tensor_error_le
+#print axioms FluidComponents.weighted_singleton_indicator
+#print axioms FluidComponents.weighted_singleton_boundary
+#print axioms FluidComponents.weak_native_momentum_balance
+#print axioms FluidComponents.weak_native_momentum_balance_tensor

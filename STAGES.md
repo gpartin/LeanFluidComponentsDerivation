@@ -339,6 +339,16 @@ remains explicit. An actual consumer import/application is still required.
 
 ### Active Stage 3 execution checkpoint
 
+`WeakMomentumBalance.lean` now proves the first rules-only bridge. Weighting
+the exact Stage 2 singleton balances by any real test function yields the
+precise difference of that function across every C19 link. The resulting
+weak native momentum theorem retains the full three-by-three action-derived
+link tensor and the lattice pinning term. This is a finite-lattice identity,
+not yet a continuum equation. The next mathematical implication is an
+explicit Taylor/remainder estimate for the tested link difference and the
+pinning term on a smooth class of native fields; the stress and pressure
+identification follow only after that estimate.
+
 Do not mark Stage 3 complete at a helper lemma, a provider build, or a
 conditional tensor estimate. Resume in this order: (1) state the precise
 smooth native solution/asymptotic hypotheses and exhibit a nonempty member;
