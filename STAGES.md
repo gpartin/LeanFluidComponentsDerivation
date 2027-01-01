@@ -320,6 +320,16 @@ not been silently imported into this module project. Test both
 Bogoliubov density branches before selecting a single pressure. Stage 3
 remains open.
 
+The registered Bogoliubov source `bee7f5d0f3cae8ac9c81e5d6540b81ededb86b5b`
+already proves `two_matter_sound_speeds`: the same occupied preparation has
+two density-visible live acoustic branches with distinct limiting speeds.
+`fixed_chi_local_pressure_slope` is therefore only an onsite diagnostic;
+it cannot be promoted by itself to a unique scalar fluid pressure closure.
+The attempted fresh Workspace discovery for this specific comparison was
+blocked by unregistered `LeanMadelungStage3Work` and `LeanWeylLawDerivation`
+checkouts, so source inspection was used and the discovery coverage gap
+remains explicit. An actual consumer import/application is still required.
+
 ### Active Stage 3 execution checkpoint
 
 Do not mark Stage 3 complete at a helper lemma, a provider build, or a
