@@ -298,9 +298,12 @@ the timestep. `TemporalErrorTransfer.lean` proves a telescoping bound from
 the exact centered force difference and reference defect to that temporal
 increment, starting from matched initial layers. These are quantitative
 transfer lemmas, not yet a moving-profile application or continuum limit.
-The accepted Madelung moving-profile proof constructs incoming temporal
-bounds inside its proof but exports only field and bond tracking in its
-conclusion; that estimate needs an accessible theorem interface.
+`StressPairBound.lean` now bounds all four native kinematic-edge pairings and
+their componentwise size. This makes the temporal-increment and position
+budgets needed for each edge explicit. The Madelung provider's moving-profile
+proof has been strengthened on owner PR #6 to export its incoming temporal
+bounds while preserving the prior public theorem. That owner PR has passed
+local build and audit and awaits its hosted checks.
 
 **Still required for Stage 3:** compile a consumer application of the
 registered Madelung moving profile (its exact revision is fetched and the

@@ -7,6 +7,7 @@ Authors: Greg D. Partin
 module
 
 import LeanFluidComponentsDerivation.TemporalErrorTransfer
+import LeanFluidComponentsDerivation.StressPairBound
 
 #check FluidComponents.fourth_moment_isotropic
 #check FluidComponents.third_moment_zero
@@ -96,3 +97,7 @@ import LeanFluidComponentsDerivation.TemporalErrorTransfer
 #print axioms FluidComponents.scalar_error_second_difference
 #print axioms FluidComponents.scalar_error_acceleration_bound
 #print axioms FluidComponents.scalar_velocity_error_of_force_bounds
+#print axioms FluidComponents.abs_c3RealPair_le
+#print axioms FluidComponents.abs_pair_le
+#print axioms FluidComponents.sitePairAbsoluteBound_le
+#print axioms FluidComponents.abs_kinematic_edge_error_le
