@@ -9,6 +9,7 @@ module
 import LeanFluidComponentsDerivation.TemporalErrorTransfer
 import LeanFluidComponentsDerivation.StressPairBound
 import LeanFluidComponentsDerivation.WeakMomentumBalance
+import LeanFluidComponentsDerivation.WeakTestTaylor
 
 #check FluidComponents.fourth_moment_isotropic
 #check FluidComponents.third_moment_zero
@@ -110,3 +111,11 @@ import LeanFluidComponentsDerivation.WeakMomentumBalance
 #print axioms FluidComponents.weighted_singleton_boundary
 #print axioms FluidComponents.weak_native_momentum_balance
 #print axioms FluidComponents.weak_native_momentum_balance_tensor
+#print axioms FluidComponents.first_taylor_error
+#print axioms FluidComponents.local_test_taylor_of_smooth
+#print axioms FluidComponents.weak_test_remainder_le
+#print axioms FluidComponents.weak_flux_gradient_split
+#print axioms FluidComponents.weak_flux_remainder_bound
+#print axioms FluidComponents.smooth_weak_flux_error
+#print axioms FluidComponents.weak_balance_gradient_split
+#print axioms FluidComponents.smooth_weak_balance_gradient_error

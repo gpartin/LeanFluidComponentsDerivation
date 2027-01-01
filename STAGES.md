@@ -349,6 +349,15 @@ explicit Taylor/remainder estimate for the tested link difference and the
 pinning term on a smooth class of native fields; the stress and pressure
 identification follow only after that estimate.
 
+`WeakTestTaylor.lean` proves the first of those estimates. Taylor's theorem
+constructs each C19 test-function remainder from a bounded second derivative
+along the link. The exact action-derived weak balance then differs from its
+first-gradient expression by at most `(M * ε² / 4)` times the sum of native
+link magnitudes. No continuum flux, pinning cancellation, or equation of
+state is assumed. The remaining analytic gates are a uniform link-magnitude
+bound at fixed physical scale, a controlled pinning/Umklapp limit, and the
+action-derived stress/pressure identification, including both sound branches.
+
 Do not mark Stage 3 complete at a helper lemma, a provider build, or a
 conditional tensor estimate. Resume in this order: (1) state the precise
 smooth native solution/asymptotic hypotheses and exhibit a nonempty member;
