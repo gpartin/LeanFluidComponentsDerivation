@@ -1,0 +1,9 @@
+import LeanFluidComponentsDerivation
+
+#print axioms FluidComponents.fourth_moment_isotropic
+#print axioms FluidComponents.third_moment_zero
+#print axioms FluidComponents.fourth_contraction_isotropic
+#print axioms FluidComponents.region_continuity
+#print axioms FluidComponents.whole_lattice_charge
+#print axioms FluidComponents.native_step_flux_increment
+#print axioms FluidComponents.area_shift_both_fields

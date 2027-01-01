@@ -6,9 +6,24 @@ Navier–Stokes derivation, not a Navier–Stokes proof. Both complex three-comp
 fields remain native and live. A continuum fluid density, velocity, pressure,
 stress, or viscosity is a derived readout, not an extra lattice register.
 
-See [STAGES.md](STAGES.md) for the exact proof order, reuse map, acceptance
-conditions, and open gates. Existing Madelung, Noether, stress-energy,
+The first verified components are the exact weighted C19 third/fourth moments,
+their isotropic contraction on a test gradient, and full-field regional
+phase-charge transport from the native centered step. These give the geometric
+form a later shear response would need. They do **not** give a shear viscosity
+coefficient, a physical fluid mass density, or a spatial momentum-flux law.
+`MomentumFlux.lean` also proves the exact first live-step change of every
+full-vector exterior-area bond current. Its area increment contains the Ψ
+change, χ change and their quadratic cross term.
+
+See [STAGES.md](STAGES.md) for the proof order, reuse map, acceptance
+conditions, and open gates. [RED_TEAM.md](RED_TEAM.md) records the current
+scientific and formal scope. Existing Madelung, Noether, stress-energy,
 Schrödinger–Poisson, Ehrenfest, Bogoliubov, and Liouville results are reviewed
 there. No derived viscosity or general fluid closure is claimed yet.
+
+`python3 verify.py` runs the complete owner build and named-theorem axiom
+audit in an independently provisioned environment. Local work must instead
+enter through the registered C19Workspace Lean 4.37.0 preflight and then run
+this verifier with its validated `--lake` and `--packages` arguments.
 
 [Support independent mathematical research](https://emergentphysicslab.com/sponsor)

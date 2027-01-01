@@ -79,6 +79,10 @@ Madelung polarized identity as a checked special case.
 **Pass:** exact finite-region theorem with boundary flux and explicit centered
 work defect, or a precise obstruction showing the proposed momentum readout
 cannot satisfy it. No claim of continuum fluid dynamics before this gate.
+The full finite lattice has only discrete spatial translation symmetry;
+therefore an exact continuum momentum Noether law must not be assumed.
+The pass theorem may instead retain an exact lattice pinning/Umklapp residual,
+then bound that residual in a controlled long-wave limit.
 
 ## Stage 3 — Inviscid continuum closure and pressure
 
@@ -128,4 +132,14 @@ calibration are separate obligations.
 
 ## Current status
 
-Stage 1: in progress. Stages 2–5: open. No Navier–Stokes claim.
+Stage 1: complete at the stated algebraic scope. Native full-field
+finite-region phase-charge balance and the exact third/fourth C19 moments,
+including the trace-plus-symmetric-shear contraction, compile in
+`Geometry.lean` and `Balance.lean`. `Audit.lean` checks provider applications
+and kernel axiom reports. The signed charge has not been identified with
+nonnegative fluid mass density. Stage 2 has a verified first transport step:
+`MomentumFlux.lean` expands the exact live full-vector exterior-area change
+and the next-step directed current, with both Ψ and χ changes and their
+quadratic cross term. A full mechanical momentum density, regional spatial
+stress and long-wave lattice-residual bound remain open. Stages 3–5: open.
+No Navier–Stokes claim.
