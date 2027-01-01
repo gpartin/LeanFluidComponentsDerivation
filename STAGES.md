@@ -68,7 +68,7 @@ prepared fluid equation is placed into the native force.
 
 ## Stage 2 — Local momentum-flux tensor
 
-**Required; exact finite-region balance proved, continuum interpretation open.** Starting from the exact full live centered
+**PASS at the exact finite-lattice gate; continuum interpretation open.** Starting from the exact full live centered
 update, prove a finite-region balance for *both* Ψ and χ momentum readouts.
 Derive all bond-endpoint and onsite contributions. Identify the spatial
 three-by-three flux `T_ab` and its antisymmetric inter-region transfer. Audit
@@ -192,6 +192,27 @@ current-layer bond-difference cap. The next unsolved implication is a
 long-time bootstrap deriving those caps from two initial layers and native
 energy or dispersive control. The direct triangle estimate is insufficient
 for a slow-time fluid limit because it permits rapid growth.
+
+The next proof uses C19Core pin
+`0604380407f4bf6806e378802ae226bcc0826383`, specifically
+`vectorForce_lipschitz`, `native_vector_step`, and
+`normed_centered_stability`. On periodic geometry, prove that a one-bond
+translation of a freely evolving two-field history is another exact history.
+Compare the two histories to propagate an initial two-layer spatial
+difference. Retain an explicit amplitude bound over the interval; deriving
+it from initial data requires a separate occupied-reference bootstrap.
+
+`SpatialFluxTensor.lean` closes the exact link-flux obligation. Its link
+tensor has a momentum index and coordinate-transport index; contraction with
+the C19 bond direction reproduces the complete regional boundary transfer.
+The same theorem retains the action variation as a lattice pinning residual.
+The boundary term changes sign for complementary regions. The tensor is a
+derived discrete link readout, not a unique physical fluid stress.
+`ShiftStability.lean` additionally propagates initial two-layer field
+differences over finite physical time relative to an exact reference under
+explicit amplitude and smallness conditions. This does not establish a
+useful slow-time hydrodynamic limit. Long-time smoothness, pressure and
+constitutive identification belong to Stage 3 and Stage 4.
 
 ## Stage 3 — Inviscid continuum closure and pressure
 

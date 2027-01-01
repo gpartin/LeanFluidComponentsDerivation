@@ -33,8 +33,16 @@ that condition from initial data remains open.
 The latest `NeighborDynamics.lean` proof supplies the exact full-field
 neighbor recurrence and a local action-force Lipschitz estimate on periodic
 C19 geometry. It closes the one-step spatial estimate under explicit live
-amplitude and neighbor-difference bounds; their long-time persistence from
-prepared initial layers remains the Stage 2 gate.
+amplitude and neighbor-difference bounds. The later translation-comparison
+proof propagates finite-time neighbor differences from initial layers
+relative to an exact reference under explicit amplitude and smallness
+conditions.
+
+Stage 2's exact finite-lattice gate now passes: the full Ψ–χ regional
+mechanical momentum law has a bond-resolved three-by-three flux readout,
+complementary-region antisymmetry, and an exposed lattice potential-variation
+residual. A continuum stress, pressure, viscosity and Navier–Stokes equation
+remain open.
 
 See [STAGES.md](STAGES.md) for the proof order, reuse map, acceptance
 conditions, and open gates. [RED_TEAM.md](RED_TEAM.md) records the current

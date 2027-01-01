@@ -46,13 +46,23 @@ Newtonian stress.
   The estimate assumes the current-layer amplitude and bond-difference
   budgets. Iterating its triangle-inequality form alone permits growth; it
   does not prove a small long-wave bound over a fluid observation interval.
+- The exact Stage 2 link tensor has a bond-parallel decomposition, but its
+  continuum physical interpretation is not unique. The regional theorem
+  retains lattice potential variation rather than claiming exact continuous
+  spatial-translation conservation. Its complement law is a finite-region
+  transfer identity, not a viscosity measurement.
+- Shifted-history stability gives a finite-time full Ψ–χ neighbor bound from
+  two initial layers relative to any independently exact reference. It
+  requires an amplitude margin and a small exponential error budget; these
+  may be too restrictive on hydrodynamic slow-time intervals. No occupied
+  fluid family is certified by that abstract theorem alone.
 
 ## Next precise proof target
 
-Establish an energy or dispersive bootstrap that keeps the full live field
-differences small from the two prepared layers over the observation interval;
-then use the now-proved action-force bound to control the translation residual.
-Resolve each interface transfer into a coordinate-face stress
+Establish an occupied moving family and an energy or dispersive bootstrap
+that keeps the full live field differences small over the fluid observation
+interval. Then use the exact Stage 2 link tensor and action-force bound to
+derive a coordinate-face continuum stress
 component. Then identify which positive material density and velocity, if any,
 share that balance on the same freely evolving state. Import the Madelung
 polarized theorem only after checking its exact type and compatible pins in
