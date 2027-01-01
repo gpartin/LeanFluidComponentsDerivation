@@ -320,6 +320,22 @@ not been silently imported into this module project. Test both
 Bogoliubov density branches before selecting a single pressure. Stage 3
 remains open.
 
+### Active Stage 3 execution checkpoint
+
+Do not mark Stage 3 complete at a helper lemma, a provider build, or a
+conditional tensor estimate. Resume in this order: (1) wait for both owner
+checks on Madelung PR #6, merge the exported incoming-bound interface into
+its owner main if green, and pin that exact revision; (2) make a reviewed
+dependency/legacy-module bridge and compile one application of the exported
+moving-history theorem in the fluid consumer; (3) discharge the explicit
+potential-gradient, temporal-increment and amplitude hypotheses of
+`abs_spatial_flux_tensor_error_le` on that same moving history; (4) pass to
+the controlled continuum stress and Euler-like balance; (5) compare both
+occupied density branches before declaring a scalar pressure law. A failed
+step must record the specific missing implication or counterexample. Keep
+the canonical action fixed and do not report a conditional bound as the
+requested Stage 3 pass.
+
 ## Stage 4 — Viscous response
 
 **Required for any Navier–Stokes claim; currently open.** Define a physical
