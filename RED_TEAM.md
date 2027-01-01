@@ -31,6 +31,13 @@ Newtonian stress.
   inferred. No native damping term is allowed.
 - The two density-visible acoustic branches on an occupied background are
   a warning against assuming a unique scalar pressure law.
+- The fixed-χ local Legendre pressure `rho^2/4` is derived only from the
+  onsite matter-density energy. The full native stress includes live χ and
+  spatial bond forces. Using that scalar alone as a fluid equation of state
+  would discard part of the action.
+- The exact occupied traveling carrier has spatially uniform matter density.
+  A traveling phase is not evidence for compressible fluid transport; a
+  moving-density history with a matched full stress limit is still needed.
 - The public discovery refresh failed on DNS in this research session.
   Pinned local sources and an earlier public index were reviewed; current
   public coverage must be refreshed before a new cross-repository import.

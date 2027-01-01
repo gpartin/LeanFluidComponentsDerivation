@@ -226,6 +226,44 @@ multi-component balance, not ordinary single-fluid Euler.
 **Pass:** a nonzero moving native family, explicit error bounds, a pressure
 derivative fixed by the action, and an identified Euler-like balance.
 
+### Stage 3 first proof target and reuse boundary (2027-01-01)
+
+C19Core pin `0604380407f4bf6806e378802ae226bcc0826383` already proves
+`LeanDirac.canonicalUniformSitePotential_deriv`: the exact χ-amplitude
+derivative of the occupied onsite V40.5 energy. Reuse that declaration by
+compiled `#check` and application; prove only the missing matter-density
+response and cross susceptibility of the same energy. Compare the result
+with the two live density-visible branches in LeanBogoliubovDerivation.
+The local Madelung checkout uses the same C19Core action pin and contains
+`MatterJet.stress_madelung` and `live_tracks_moving_choquard`, but its local
+commit differs from the registered provider revision; do not silently
+import it until exact dependency and theorem compatibility are reviewed.
+An onsite susceptibility is a necessary pressure diagnostic, not yet a
+macroscopic pressure law or a Stage 3 pass.
+
+### Stage 3 verified partial results (2027-01-01)
+
+`OnsiteResponse.lean` applies the Core occupied local potential and proves
+its exact matter-density derivative, both orders of the reciprocal mixed
+Psi-chi derivative, and the fixed-chi local Legendre pressure `rho^2/4` with
+slope `rho/2`. Neither the chi stress nor the exterior-area/spring
+contribution is absorbed into this scalar.
+
+`OccupiedCarrier.lean` reuses Core's exact live matched Psi-chi traveling
+wave and proves that the same native history remains occupied at every site
+and layer. It also proves the carrier's total matter density is spatially
+uniform `p+q`. This is an exact nonvacuum moving-phase control, not a
+compressible fluid witness. Its pressure diagnostic cannot be plugged into
+the Stage 2 link tensor as a constitutive law without a moving-density family.
+
+**Still required for Stage 3:** bring the registered Madelung moving profile
+to a verified compatible owner pin or construct an equivalent moving-density
+native history; carry its joint Psi-chi residual and neighbor bounds into
+the Stage 2 tensor; then prove a continuum stress decomposition and Euler-like
+balance on that same family. The local Madelung checkout differs from the
+registered commit and was deliberately not imported. Test both Bogoliubov
+density branches before selecting a single pressure. Stage 3 remains open.
+
 ## Stage 4 — Viscous response
 
 **Required for any Navier–Stokes claim; currently open.** Define a physical

@@ -7,4 +7,6 @@ import LeanFluidComponentsDerivation.TranslationResidual
 import LeanFluidComponentsDerivation.NeighborDynamics
 import LeanFluidComponentsDerivation.ShiftStability
 import LeanFluidComponentsDerivation.SpatialFluxTensor
+import LeanFluidComponentsDerivation.OnsiteResponse
+import LeanFluidComponentsDerivation.OccupiedCarrier
 import LeanFluidComponentsDerivation.Audit

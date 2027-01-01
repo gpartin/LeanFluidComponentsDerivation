@@ -50,3 +50,10 @@ import LeanFluidComponentsDerivation
 #print axioms FluidComponents.c19_region_balance_with_tensor
 #print axioms FluidComponents.c19_momentum_boundary_univ_zero
 #print axioms FluidComponents.c19_momentum_boundary_compl
+#print axioms FluidComponents.onsite_matter_density_deriv
+#print axioms FluidComponents.onsite_chi_force_matter_response
+#print axioms FluidComponents.onsite_matter_force_chi_response
+#print axioms FluidComponents.fixed_chi_local_pressure
+#print axioms FluidComponents.fixed_chi_local_pressure_slope
+#print axioms FluidComponents.calibration_total_matter_density
+#print axioms FluidComponents.matched_carrier_live_and_occupied
