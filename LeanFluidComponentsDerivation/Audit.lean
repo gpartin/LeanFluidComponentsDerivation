@@ -6,7 +6,7 @@ Authors: Greg D. Partin
 
 module
 
-import LeanFluidComponentsDerivation.BoxWindow
+import LeanFluidComponentsDerivation.PolarizedHistoryBridge
 
 #check FluidComponents.fourth_moment_isotropic
 #check FluidComponents.third_moment_zero
@@ -34,6 +34,8 @@ import LeanFluidComponentsDerivation.BoxWindow
 #check FluidComponents.periodic_preparation_matches
 #check FluidComponents.periodic_run_step
 #check FluidComponents.box_stress_origin_from_prepared
+#check FluidComponents.polarized_scalar_history_live
+#check FluidComponents.polarized_two_field_history_live
 
 #print axioms FluidComponents.fourth_moment_isotropic
 #print axioms FluidComponents.region_continuity
@@ -50,3 +52,5 @@ import LeanFluidComponentsDerivation.BoxWindow
 #print axioms FluidComponents.periodic_preparation_matches
 #print axioms FluidComponents.periodic_run_step
 #print axioms FluidComponents.box_stress_origin_from_prepared
+#print axioms FluidComponents.polarized_scalar_history_live
+#print axioms FluidComponents.polarized_two_field_history_live

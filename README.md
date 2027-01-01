@@ -54,7 +54,9 @@ full link stress between an infinite C19 history and a freely evolved finite
 periodic history. Any two infinite initial layers can be copied to a wide
 finite box, giving equal interior stress for a specified finite time. This
 removes a finite-boundary preparation obstacle, but the moving Madelung
-history and controlled continuum stress limit have not been connected.
+history and controlled continuum stress limit have not been connected. A
+checked adapter shows how the two scalar Madelung recurrences imply the full
+live vector recurrence; applying its moving Choquard theorem is still open.
 Stage 3 remains open.
 
 See [STAGES.md](STAGES.md) for the proof order, reuse map, acceptance

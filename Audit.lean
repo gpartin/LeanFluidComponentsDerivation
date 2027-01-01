@@ -67,3 +67,5 @@ import LeanFluidComponentsDerivation
 #print axioms FluidComponents.periodic_preparation_matches
 #print axioms FluidComponents.periodic_run_step
 #print axioms FluidComponents.box_stress_origin_from_prepared
+#print axioms FluidComponents.polarized_scalar_history_live
+#print axioms FluidComponents.polarized_two_field_history_live

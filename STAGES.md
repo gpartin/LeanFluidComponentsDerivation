@@ -278,6 +278,13 @@ revision and legacy module boundary. Thus this result does not import its
 moving Choquard theorem, prove a moving-density stress limit, or determine
 pressure from the two density branches.
 
+`PolarizedHistoryBridge.lean` applies C19Core's exact invariant-polarization
+force theorem to prove that three scalar centered recurrences, and in
+particular the two-scalar Madelung sector, imply the complete live vector
+history recurrence used above. The unused third chi component vanishes by
+the native force. This is a checked theorem interface; the legacy moving
+Choquard proof has not yet been applied through it at a compatible pin.
+
 **Still required for Stage 3:** bring the registered Madelung moving profile
 to a verified compatible owner pin or construct an equivalent moving-density
 native history; instantiate the finite-window bridge with its live force,
