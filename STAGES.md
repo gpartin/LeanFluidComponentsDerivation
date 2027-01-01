@@ -68,7 +68,7 @@ prepared fluid equation is placed into the native force.
 
 ## Stage 2 — Local momentum-flux tensor
 
-**Required and currently open.** Starting from the exact full live centered
+**Required; exact finite-region balance proved, continuum interpretation open.** Starting from the exact full live centered
 update, prove a finite-region balance for *both* Ψ and χ momentum readouts.
 Derive all bond-endpoint and onsite contributions. Identify the spatial
 three-by-three flux `T_ab` and its antisymmetric inter-region transfer. Audit
@@ -83,6 +83,64 @@ The full finite lattice has only discrete spatial translation symmetry;
 therefore an exact continuum momentum Noether law must not be assumed.
 The pass theorem may instead retain an exact lattice pinning/Umklapp residual,
 then bound that residual in a controlled long-wave limit.
+
+### Stage 2 proof route and reuse audit (2027-01-01)
+
+The new proof target is a **mechanical** spatial moment built from both native
+field velocities and a skew centered spatial difference. First establish the
+real two-field pairing directly from C19Core's kinetic metric and prove its
+exact centered-step Noether identity: the change of the two-layer momentum is
+the native force paired with the spatial difference. The potential variation
+must then be expanded into local, exterior-area, and chi-spring terms, with
+both bond endpoints. On a finite region, split the result into an antisymmetric
+boundary transfer and a named lattice pinning/Umklapp residual. Only after a
+long-wave bound may the boundary transfer be called a continuum stress.
+
+Checked local providers and precise scope:
+
+- C19Core `0604380407f4bf6806e378802ae226bcc0826383`:
+  `LeanDirac.c3RealPair`, `LeanDirac.kinetic`,
+  `LeanGauge.acceleration`, and `LeanGauge.advance` supply the exact native
+  pairing and both live forces. Import and compile these in this consumer.
+- LeanNoetherDerivation `9e65a09ad93c69622c6a8d0d4e4b70edbe407df1`:
+  `canonical_momentum_is_kinetic_directional_derivative` supplies the
+  continuous-time kinetic pairing, but its direction is arbitrary and it does
+  not choose or conserve a spatial translation generator.
+  `translation_flux_is_moment_rate` is an energy-flux moment with an explicit
+  position readout, not the missing mechanical momentum. The discrete centered
+  identity therefore remains a new implication, not a copy of these theorems.
+- LeanMadelungDerivation registered `3449eec58b281509d9b4384b0c2e47199478b1de`
+  has `Launch.live_local_momentum_balance` for a polarized scalar product
+  field and `MatterJet.continuum_momentum_balance` for a smooth envelope.
+  The current local checkout is `3983d0db4b8e389d53458577f6e453e71526ac9e`,
+  a different revision; neither theorem can silently be applied to arbitrary
+  two-complex-C3 states. A later special-case bridge must pin and compile an
+  actual application before claiming reuse.
+- LeanStressEnergyDerivation local `41ea17e4f1a4869203bd84ae8ef2165b323d87f8`
+  and LeanNoether's `blockEnergy_centered_balance` give the energy row and
+  interface power, not a spatial momentum row. Keep that distinction.
+
+The required public source refresh failed because GitHub DNS resolution was
+unavailable. This is a discovery coverage gap, not evidence of absence.
+
+### Stage 2 verified result (2027-01-01)
+
+`CenteredMomentum.lean` derives the two-layer full-field kinetic pairing and
+its exact one-step force-moment identity from the native centered update.
+`C19SpatialMomentum.lean` selects each spatial direction from the C19 weighted
+offsets, proves skew symmetry by reversing bonds, and identifies a finite-region
+kinematic transfer supported on crossing bonds. `SpatialStress.lean` proves
+`c19_region_spatial_balance`: the momentum change is the sum of the action's
+potential interface transfer, the kinetic interface transfer, and an explicit
+regional potential variation under the C19 directional state. Both Psi and chi
+remain live and every force comes from the unchanged C19Core action.
+
+This closes the **exact finite-region balance** alternative in the Stage 2 pass
+criterion. The regional potential variation is a lattice pinning/translation
+residual; no theorem yet bounds it as lattice spacing tends to zero. The
+interface terms provide a three-direction spatial flux precursor, but a
+coordinate-face `T_ab` tensor, its continuum limit and physical fluid momentum
+identification remain open. Thus Stage 2 is not a Navier–Stokes derivation.
 
 ## Stage 3 — Inviscid continuum closure and pressure
 

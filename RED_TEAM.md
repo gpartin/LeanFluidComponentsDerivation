@@ -9,9 +9,12 @@ The contracted tensor therefore has trace-plus-symmetric-shear shape on any
 constitutive stress law. The native full two-field update also satisfies
 finite-region signed phase-charge continuity through the imported Core
 theorem and a compiled regional application.
-Stage 2 currently has an exact full-vector one-step bond-current increment
-under the live native update. It has not identified that current's spatial
-moment with conserved material momentum or a Newtonian stress.
+Stage 2 now also has an exact finite-region candidate mechanical momentum
+balance for both live fields, with potential and kinetic boundary transfer
+and a lattice translation residual. This uses the native action and centered
+update. The bond phase current remains a separate observable. No theorem
+identifies the candidate momentum with a positive fluid mass current or a
+Newtonian stress.
 
 ## Blocking distinctions
 
@@ -34,9 +37,9 @@ moment with conserved material momentum or a Newtonian stress.
 
 ## Next precise proof target
 
-Choose a candidate full-field momentum readout from the action and derive its
-exact one-step finite-region change. Keep both Ψ and χ forces and both bond
-endpoints. Split the result into interface flux and explicit lattice residual.
-If the residual is nonzero, prove its long-wave bound before claiming the
-continuum stress law. Import the Madelung polarized theorem only after checking
-its exact type and compatible pins in the consumer.
+Bound the explicit lattice translation residual in a controlled long-wave
+limit and resolve each interface transfer into a coordinate-face stress
+component. Then identify which positive material density and velocity, if any,
+share that balance on the same freely evolving state. Import the Madelung
+polarized theorem only after checking its exact type and compatible pins in
+the consumer.

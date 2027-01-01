@@ -10,12 +10,19 @@ The first verified components are the exact weighted C19 third/fourth moments,
 their isotropic contraction on a test gradient, and full-field regional
 phase-charge transport from the native centered step. These give the geometric
 form a later shear response would need. They do **not** give a shear viscosity
-coefficient, a physical fluid mass density, or a spatial momentum-flux law.
+coefficient or a physical fluid mass density.
 `MomentumFlux.lean` also proves the exact first live-step change of every
 full-vector exterior-area bond current. Its area increment contains the Ψ
 change, χ change and their quadratic cross term. A site-local directional
 phase-current moment then inherits the exact bondwise force-driven change.
-This is a current readout, not yet mechanical momentum or a spatial stress.
+This is a current readout, distinct from the candidate mechanical momentum.
+
+Stage 2 now proves an exact finite-region spatial momentum balance for both
+native fields. The C19 bond geometry supplies a skew directional difference;
+the centered action update yields its momentum change. The balance separates
+kinetic and potential interface transfers from an explicit lattice translation
+residual. It does not yet prove that the residual vanishes in a continuum
+limit or that the interface transfers equal a fluid stress tensor.
 
 See [STAGES.md](STAGES.md) for the proof order, reuse map, acceptance
 conditions, and open gates. [RED_TEAM.md](RED_TEAM.md) records the current

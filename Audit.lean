@@ -9,3 +9,12 @@ import LeanFluidComponentsDerivation
 #print axioms FluidComponents.native_step_flux_increment
 #print axioms FluidComponents.area_shift_both_fields
 #print axioms FluidComponents.directional_phase_current_force_step
+#print axioms FluidComponents.linked_momentum_action_residual
+#print axioms FluidComponents.c19_spatial_form_skew
+#print axioms FluidComponents.c19_linked_momentum_action_residual
+#print axioms FluidComponents.c19_region_linked_momentum_step
+#print axioms FluidComponents.c19_region_kinematic_univ_zero
+#print axioms FluidComponents.c19_kinematic_interface_exact
+#print axioms FluidComponents.region_spatial_form_eq_directional_work
+#print axioms FluidComponents.region_spatial_force_eq_negative_work
+#print axioms FluidComponents.c19_region_spatial_balance
